@@ -1,0 +1,41 @@
+# 依賴目錄
+node_modules/
+
+# 建置輸出
+dist/
+build/
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
+
+# 編輯器設定
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 暫存檔案
+*.tmp
+*.temp
+
+# 日誌檔案
+*.log
+npm-debug.log*
+
+# 環境變數
+.env
+.env.local
+
+# 使用者上傳的素材（範例）
+assets/player-head-backup.png
+assets/obstacle-*.png
+
+# 測試用的音效（如果使用者想要保留原始音效）
+assets/jump-original.mp3
+assets/score-original.mp3
+assets/hit-original.mp3
+
+# 備份檔案
+*.bak
+*.backup

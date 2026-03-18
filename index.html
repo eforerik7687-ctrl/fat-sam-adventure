@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>肥森大冒險 - 搞笑飛行遊戲</title>
+    <meta name="description" content="幫肥森飛起來！躲避障礙物，挑戰最高分！">
+    <meta name="theme-color" content="#4a90e2">
+
+    <!-- PWA 設定 -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - 使用可愛字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+    <!-- 避免 iOS Safari 工具列 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="container">
+        <!-- 遊戲畫布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 開始畫面 -->
+        <div id="startScreen" class="screen">
+            <div class="title-container">
+                <h1 class="game-title">肥森大冒險</h1>
+                <div class="subtitle">點一下，幫肥森飛起來！</div>
+                <div class="character-preview">
+                    <img id="previewHead" src="assets/player-head.png" alt="肥森頭像">
+                </div>
+                <div class="instructions">
+                    <div class="instruction-item">
+                        <span class="key-icon">📱</span> 手機：輕觸螢幕
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key-icon">🖱️</span> 電腦：點擊或按空白鍵
+                    </div>
+                </div>
+                <button id="startButton" class="btn start-btn">開始遊戲</button>
+                <div class="high-score-display">
+                    最高分：<span id="highScoreStart">0</span>
+                </div>
+                <div class="funny-tip" id="funnyTip"></div>
+            </div>
+        </div>
+
+        <!-- 遊戲中 UI -->
+        <div id="gameUIScreen" class="screen hidden">
+            <div class="game-header">
+                <div class="score-display">
+                    <span class="score-label">分數</span>
+                    <span id="currentScore" class="score-value">0</span>
+                </div>
+                <div class="game-controls">
+                    <button id="soundToggle" class="btn icon-btn" aria-label="音效開關">
+                        <span class="sound-icon">🔊</span>
+                    </button>
+                    <button id="pauseButton" class="btn icon-btn" aria-label="暫停遊戲">
+                        <span class="pause-icon">⏸️</span>
+                    </button>
+                </div>
+            </div>
+            <div class="tap-hint">
+                <div class="tap-animation"></div>
+                <div>點擊讓肥森飛！</div>
+            </div>
+        </div>
+
+        <!-- 遊戲結束畫面 -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="game-over-container">
+                <h2 class="game-over-title">肥森撞到啦！</h2>
+                <div class="score-container">
+                    <div class="score-item">
+                        <span class="score-label">本次分數</span>
+                        <span id="finalScore" class="score-value-large">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">最高分</span>
+                        <span id="highScoreEnd" class="score-value-large">0</span>
+                    </div>
+                </div>
+                <div class="result-message" id="resultMessage"></div>
+                <div class="action-buttons">
+                    <button id="restartButton" class="btn restart-btn">再飛一次</button>
+                    <button id="homeButton" class="btn home-btn">回主畫面</button>
+                </div>
+                <div class="share-hint">
+                    <div>📸 截圖分享給朋友！</div>
+                    <div class="small-text">讓朋友也挑戰肥森大冒險！</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 暫停畫面 -->
+        <div id="pauseScreen" class="screen hidden">
+            <div class="pause-container">
+                <h2 class="pause-title">遊戲暫停</h2>
+                <div class="pause-score">當前分數：<span id="pauseScore">0</span></div>
+                <div class="pause-actions">
+                    <button id="resumeButton" class="btn resume-btn">繼續遊戲</button>
+                    <button id="quitButton" class="btn quit-btn">結束遊戲</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 遊戲載入提示 -->
+        <div id="loadingScreen" class="screen">
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">肥森準備起飛中...</div>
+            </div>
+        </div>
+
+        <!-- 音效載入提示（隱藏） -->
+        <audio id="jumpSound" preload="auto">
+            <source src="assets/jump.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="scoreSound" preload="auto">
+            <source src="assets/score.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="hitSound" preload="auto">
+            <source src="assets/hit.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- 版權資訊 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-text">肥森大冒險 © 2026 - 搞笑遊戲專用</div>
+                <div class="footer-links">
+                    <button id="aboutButton" class="footer-link">關於遊戲</button>
+                    <button id="howToPlayButton" class="footer-link">玩法說明</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript 檔案 -->
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+    <script src="ui.js"></script>
+    <script src="main.js"></script>
+
+    <!-- 關於遊戲模態框 -->
+    <div id="aboutModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>關於肥森大冒險</h3>
+            <p>這是一個搞笑風格的 Flappy Bird 類型遊戲，專門為朋友間惡搞而設計！</p>
+            <p>遊戲目標：幫助肥森飛越各種搞笑障礙物，挑戰最高分數！</p>
+            <p>技術：HTML5 Canvas + JavaScript，完全前端執行。</p>
+            <p>素材：請自行準備 player-head.png 放入 assets 資料夾替換角色頭像。</p>
+            <button id="closeAboutButton" class="btn close-btn">關閉</button>
+        </div>
+    </div>
+
+    <!-- 玩法說明模態框 -->
+    <div id="howToModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>玩法說明</h3>
+            <div class="how-to-item">
+                <div class="how-to-icon">🎯</div>
+                <div class="how-to-text">點擊螢幕、按空白鍵或點擊滑鼠讓肥森向上飛</div>
+            </div>
+            <div class="how-to-item">
+                <div class="how-to-icon">🚫</div>
+                <div class="how-to-text">避開各種搞笑障礙物（奶茶杯、雞腿、課本堆）</div>
+            </div>
+            <div class="how-to-item">
+                <div class="how-to-icon">⭐</div>
+                <div class="how-to-text">穿過障礙物間隙可得 1 分</div>
+            </div>
+            <div class="how-to-item">
+                <div class="how-to-icon">📱</div>
+                <div class="how-to-text">手機遊玩體驗最佳，建議直向畫面</div>
+            </div>
+            <button id="closeHowToButton" class="btn close-btn">關閉</button>
+        </div>
+    </div>
+</body>
+</html>

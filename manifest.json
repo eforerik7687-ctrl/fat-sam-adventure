@@ -1,0 +1,43 @@
+{
+  "name": "肥森大冒險",
+  "short_name": "肥森冒險",
+  "description": "幫肥森飛起來！躲避障礙物，挑戰最高分！搞笑風格的 Flappy Bird 類型遊戲。",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4a90e2",
+  "theme_color": "#4a90e2",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "lang": "zh-TW",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "shortcuts": [
+    {
+      "name": "開始遊戲",
+      "short_name": "開始",
+      "description": "立即開始肥森大冒險",
+      "url": "/?start",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "查看最高分",
+      "short_name": "最高分",
+      "description": "查看你的最高分記錄",
+      "url": "/?highscore",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

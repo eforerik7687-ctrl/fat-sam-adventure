@@ -1,0 +1,709 @@
+/* 肥森大冒險 - 主要樣式表 */
+
+/* 基礎重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: #333;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    touch-action: manipulation; /* 防止雙擊縮放 */
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 遊戲畫布 */
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+}
+
+/* 畫面共用樣式 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 開始畫面 */
+.title-container {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 5px solid #FF6B8B;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.game-title {
+    font-family: 'Comic Neue', cursive;
+    font-size: 3.5rem;
+    color: #FF6B8B;
+    text-shadow: 3px 3px 0 #FFD166, 6px 6px 0 rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #555;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.character-preview {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD166, #FF6B8B);
+    padding: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.character-preview img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+}
+
+.instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px dashed #4a90e2;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.key-icon {
+    font-size: 1.8rem;
+    background: #4a90e2;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.high-score-display {
+    font-size: 1.5rem;
+    color: #FF6B8B;
+    margin: 20px 0;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 3px solid #FFD166;
+}
+
+.funny-tip {
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 20px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    border-left: 4px solid #FF6B8B;
+}
+
+/* 按鈕樣式 */
+.btn {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    min-width: 200px;
+}
+
+.btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #FF6B8B, #FF8E53);
+    color: white;
+    border: 3px solid white;
+}
+
+.start-btn:hover {
+    background: linear-gradient(135deg, #FF8E53, #FF6B8B);
+    transform: translateY(-3px);
+}
+
+/* 遊戲中 UI */
+.game-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+}
+
+.score-display {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.4rem;
+    border: 2px solid #FFD166;
+    backdrop-filter: blur(5px);
+}
+
+.score-label {
+    margin-right: 10px;
+    color: #FFD166;
+}
+
+.score-value {
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.game-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    padding: 0;
+    min-width: auto;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.tap-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1.4rem;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 20px;
+    margin: 0 20px;
+    backdrop-filter: blur(5px);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.tap-animation {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    position: relative;
+    animation: tap 1.5s infinite;
+}
+
+@keyframes tap {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.tap-animation::after {
+    content: "👆";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+}
+
+/* 遊戲結束畫面 */
+.game-over-container {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 5px solid #FF6B8B;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.game-over-title {
+    font-family: 'Comic Neue', cursive;
+    font-size: 3rem;
+    color: #FF6B8B;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0 #FFD166;
+}
+
+.score-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    gap: 20px;
+}
+
+.score-item {
+    background: linear-gradient(135deg, #4a90e2, #6a11cb);
+    padding: 25px 15px;
+    border-radius: 20px;
+    flex: 1;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.score-label {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #FFD166;
+}
+
+.score-value-large {
+    font-size: 3.5rem;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+}
+
+.result-message {
+    font-size: 1.4rem;
+    color: #555;
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    border-left: 5px solid #4a90e2;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #4a90e2, #2575fc);
+    color: white;
+    border: 3px solid white;
+}
+
+.home-btn {
+    background: linear-gradient(135deg, #FF6B8B, #FF8E53);
+    color: white;
+    border: 3px solid white;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.share-hint {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    color: #555;
+    font-size: 1.2rem;
+    border: 2px dashed #FF6B8B;
+}
+
+.small-text {
+    font-size: 1rem;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* 暫停畫面 */
+.pause-container {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 5px solid #4a90e2;
+}
+
+.pause-title {
+    font-family: 'Comic Neue', cursive;
+    font-size: 2.8rem;
+    color: #4a90e2;
+    margin-bottom: 20px;
+}
+
+.pause-score {
+    font-size: 1.8rem;
+    color: #555;
+    margin: 25px 0;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.resume-btn {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    color: white;
+    border: 3px solid white;
+}
+
+.quit-btn {
+    background: linear-gradient(135deg, #FF6B8B, #FF8E53);
+    color: white;
+    border: 3px solid white;
+}
+
+.pause-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* 載入畫面 */
+.loading-container {
+    text-align: center;
+    color: white;
+}
+
+.loading-spinner {
+    width: 80px;
+    height: 80px;
+    border: 8px solid rgba(255, 255, 255, 0.3);
+    border-top: 8px solid #FFD166;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 頁尾 */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    z-index: 4;
+    backdrop-filter: blur(5px);
+}
+
+.footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-link {
+    background: none;
+    border: none;
+    color: #FFD166;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 模態框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 5px solid #4a90e2;
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content h3 {
+    font-family: 'Comic Neue', cursive;
+    font-size: 2.2rem;
+    color: #4a90e2;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.close-btn {
+    background: #FF6B8B;
+    color: white;
+    margin-top: 20px;
+    min-width: 120px;
+}
+
+.how-to-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    border-left: 5px solid #FFD166;
+}
+
+.how-to-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.how-to-text {
+    font-size: 1.1rem;
+    color: #555;
+    flex: 1;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.8rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .character-preview {
+        width: 120px;
+        height: 120px;
+    }
+
+    .btn {
+        font-size: 1.2rem;
+        padding: 16px 30px;
+        min-width: 180px;
+    }
+
+    .score-value-large {
+        font-size: 2.8rem;
+    }
+
+    .game-over-title {
+        font-size: 2.5rem;
+    }
+
+    .score-container {
+        flex-direction: column;
+    }
+
+    .tap-hint {
+        font-size: 1.2rem;
+        bottom: 30px;
+    }
+
+    .icon-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2.2rem;
+    }
+
+    .title-container {
+        padding: 20px 15px;
+    }
+
+    .btn {
+        font-size: 1.1rem;
+        padding: 14px 25px;
+        min-width: 160px;
+    }
+
+    .game-header {
+        padding: 15px;
+    }
+
+    .score-display {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+    }
+
+    .score-value {
+        font-size: 1.5rem;
+    }
+
+    .game-over-container {
+        padding: 30px 20px;
+    }
+}
+
+/* 防止長按選單 */
+canvas {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* 高對比度模式支援 */
+@media (prefers-contrast: high) {
+    .title-container,
+    .game-over-container,
+    .pause-container,
+    .modal-content {
+        background: white;
+        border-width: 3px;
+    }
+}
